@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1020">
   <meta name="color-scheme" content="dark">
   <title>Delivery Control · Controle de ganhos</title>
-  <meta name="description" content="Controle diário de corridas, faturamento e gasto com etanol. Veja quanto sobra e acompanhe seus resultados.">
+  <meta name="description" content="Inicie e feche seu expediente, registre abastecimentos e acompanhe consumo e custo por quilômetro.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -22,17 +22,83 @@
         <span class="brand-mark">DC</span>
         <span class="brand-name">delivery<span>control</span></span>
       </a>
-      <button class="install-btn" id="installHelp" type="button">Instalar no celular</button>
+      <div class="top-actions">
+        <button class="secondary-btn" id="exportBtn" type="button">Exportar backup</button>
+        <button class="install-btn" id="installHelp" type="button">Instalar no celular</button>
+      </div>
     </header>
 
     <main>
       <section class="intro">
         <div>
           <p class="eyebrow">CONTROLE DE GANHOS · 99FOOD</p>
-          <h1>Seu corre.<br><span>Suas contas em dia.</span></h1>
-          <p class="intro-copy">Registre o que entrou, o que foi gasto com etanol e acompanhe quanto realmente ficou.</p>
+          <h1>Seu corre.<br><span>Seus números no controle.</span></h1>
+          <p class="intro-copy">Abra seu expediente, registre o fechamento e acompanhe quanto sua moto custa para rodar.</p>
         </div>
         <div class="vehicle-tag"><span class="status-dot"></span> Honda Bros 160</div>
+      </section>
+
+      <section class="panel session-panel" aria-labelledby="sessionTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">EXPEDIENTE</span>
+            <h2 id="sessionTitle">Controle de corridas</h2>
+          </div>
+          <span class="panel-icon" aria-hidden="true">◷</span>
+        </div>
+
+        <div id="sessionState" class="session-state"></div>
+
+        <form id="startForm" class="session-form">
+          <div class="form-intro">
+            <strong>Vamos começar?</strong>
+            <span>Informe o KM que aparece no painel da moto e o combustível que está usando.</span>
+          </div>
+          <div class="form-grid two">
+            <label class="field">
+              <span>KM inicial da moto</span>
+              <div class="input-wrap"><input id="startKm" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 25430" required><span>km</span></div>
+            </label>
+            <label class="field">
+              <span>Combustível utilizado</span>
+              <select id="startFuelType" required>
+                <option value="etanol">Etanol</option>
+                <option value="gasolina">Gasolina</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary-btn start-btn" type="submit">Iniciar corridas <span>→</span></button>
+        </form>
+
+        <form id="closeForm" class="session-form close-form" hidden>
+          <div class="form-intro">
+            <strong>Fechar expediente</strong>
+            <span>Informe os dados finais do seu dia. A distância será calculada automaticamente.</span>
+          </div>
+          <div class="form-grid two">
+            <label class="field">
+              <span>KM final da moto</span>
+              <div class="input-wrap"><input id="endKm" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 25560" required><span>km</span></div>
+            </label>
+            <label class="field">
+              <span>Quantidade de corridas</span>
+              <input id="closeTrips" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 15" required>
+            </label>
+            <label class="field field-wide">
+              <span>Faturamento bruto das corridas</span>
+              <div class="input-wrap"><span>R$</span><input id="closeGross" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" required></div>
+            </label>
+          </div>
+          <div class="live-result close-preview">
+            <div><span>Distância percorrida</span><strong id="closeDistance">— km</strong></div>
+            <div><span>Combustível estimado</span><strong id="closeFuelCost">Aguardando dados</strong></div>
+          </div>
+          <p class="form-hint" id="closeFuelHint">O custo estimado aparece quando houver média calculada para o combustível utilizado.</p>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Salvar fechamento</button>
+            <button class="cancel-btn" id="cancelClose" type="button">Voltar</button>
+          </div>
+        </form>
       </section>
 
       <section class="period-bar" aria-label="Período dos resultados">
@@ -48,116 +114,130 @@
 
       <section class="summary-grid" aria-label="Resumo financeiro">
         <article class="summary-card">
-          <span class="metric-label">Faturamento</span>
+          <span class="metric-label">Faturamento bruto</span>
           <strong class="metric-value" id="grossTotal">R$ 0,00</strong>
-          <span class="metric-note">Total recebido</span>
+          <span class="metric-note">Total das corridas fechadas</span>
         </article>
         <article class="summary-card">
-          <span class="metric-label">Etanol</span>
+          <span class="metric-label">Combustível consumido</span>
           <strong class="metric-value" id="fuelTotal">R$ 0,00</strong>
-          <span class="metric-note">Abastecimentos lançados</span>
+          <span class="metric-note" id="fuelTotalNote">Custo estimado dos expedientes</span>
         </article>
         <article class="summary-card summary-main">
-          <span class="metric-label">Resultado após etanol</span>
+          <span class="metric-label">Resultado estimado</span>
           <strong class="metric-value" id="netTotal">R$ 0,00</strong>
-          <span class="metric-note">Faturamento menos etanol informado</span>
+          <span class="metric-note">Faturamento menos combustível estimado</span>
         </article>
       </section>
 
       <section class="quick-stats" aria-label="Indicadores do mês">
         <div><span>Corridas</span><strong id="tripTotal">0</strong></div>
         <div><span>Dias trabalhados</span><strong id="daysTotal">0</strong></div>
-        <div><span>Média por corrida</span><strong id="ticketAverage">R$ 0,00</strong></div>
-        <div><span>Média por dia</span><strong id="dayAverage">R$ 0,00</strong></div>
+        <div><span>Quilômetros rodados</span><strong id="distanceTotal">0 km</strong></div>
+        <div><span>Custo médio por km</span><strong id="costKmTotal">—</strong></div>
       </section>
 
-      <div class="content-grid">
-        <section class="panel form-panel" aria-labelledby="formTitle">
-          <div class="panel-heading">
-            <div>
-              <span class="section-kicker">LANÇAMENTO RÁPIDO</span>
-              <h2 id="formTitle">Registrar meu dia</h2>
-            </div>
-            <span class="panel-icon" aria-hidden="true">＋</span>
+      <section class="panel chart-panel" aria-labelledby="chartTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">ACOMPANHAMENTO</span>
+            <h2 id="chartTitle">Resultado por dia</h2>
           </div>
-          <form id="recordForm">
-            <input type="hidden" id="recordId">
-            <label class="field">
-              <span>Data</span>
-              <input id="recordDate" name="date" type="date" required>
-            </label>
-            <label class="field">
-              <span>Quantidade de corridas</span>
-              <input id="recordTrips" name="trips" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 15" required>
-            </label>
-            <label class="field">
-              <span>Faturamento total <small>(R$)</small></span>
-              <div class="input-wrap"><span>R$</span><input id="recordGross" name="gross" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" required></div>
-            </label>
-            <label class="field">
-              <span>Gasto com etanol <small>(R$)</small></span>
-              <div class="input-wrap"><span>R$</span><input id="recordFuel" name="fuel" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" required></div>
-            </label>
+          <span class="chart-caption">Últimos 7 dias do período</span>
+        </div>
+        <div class="chart" id="weekChart">
+          <p class="empty-chart">Seus resultados diários aparecerão aqui.</p>
+        </div>
+        <p class="projection-disclaimer">O custo diário de combustível é uma estimativa baseada na distância percorrida e na média km/L disponível. Dias sem média ainda não têm combustível descontado.</p>
+      </section>
 
-            <div class="live-result">
-              <span>Resultado deste lançamento</span>
-              <strong id="formNet">R$ 0,00</strong>
-            </div>
-            <p class="form-hint">Informe o valor abastecido nesse dia. Como o etanol pode render por mais de um dia, este indicador desconta o abastecimento lançado, não calcula o consumo exato de cada corrida.</p>
-            <div class="form-actions">
-              <button class="primary-btn" type="submit" id="saveBtn">Salvar dia</button>
-              <button class="cancel-btn" type="button" id="cancelEdit" hidden>Cancelar edição</button>
-            </div>
-          </form>
-        </section>
+      <section class="panel fuel-panel" id="abastecimentos" aria-labelledby="fuelTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">TANQUE CHEIO</span>
+            <h2 id="fuelTitle">Registrar abastecimento</h2>
+          </div>
+          <span class="panel-icon" aria-hidden="true">⛽</span>
+        </div>
+        <p class="section-description">Abasteça até completar o tanque e registre a quilometragem, os litros e o valor pago. O primeiro abastecimento inicia a medição; a partir do segundo abastecimento consecutivo com o mesmo combustível, calculamos o consumo.</p>
 
-        <section class="panel chart-panel" aria-labelledby="chartTitle">
-          <div class="panel-heading">
-            <div>
-              <span class="section-kicker">ACOMPANHAMENTO</span>
-              <h2 id="chartTitle">Resultado por dia</h2>
+        <form id="refuelForm" class="refuel-form">
+          <div class="form-grid three">
+            <label class="field">
+              <span>Combustível</span>
+              <select id="refuelType" required>
+                <option value="etanol">Etanol</option>
+                <option value="gasolina">Gasolina</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>KM atual da moto</span>
+              <div class="input-wrap"><input id="refuelKm" type="number" min="0" step="1" inputmode="numeric" placeholder="25430" required><span>km</span></div>
+            </label>
+            <label class="field">
+              <span>Quantidade abastecida</span>
+              <div class="input-wrap"><input id="refuelLiters" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="10,50" required><span>litros</span></div>
+            </label>
+            <label class="field">
+              <span>Valor pago</span>
+              <div class="input-wrap"><span>R$</span><input id="refuelTotal" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="38,33" required></div>
+            </label>
+            <div class="unit-price-preview">
+              <span>Preço por litro</span>
+              <strong id="unitPricePreview">R$ 0,00/L</strong>
             </div>
-            <span class="chart-caption">Últimos 7 dias</span>
-          </div>
-          <div class="chart" id="weekChart">
-            <p class="empty-chart">Seus resultados diários aparecerão aqui.</p>
-          </div>
-          <div class="projection">
-            <div>
-              <span class="section-kicker">PROJEÇÃO SIMPLES</span>
-              <h3 id="projectionValue">Ainda sem projeção</h3>
-              <p id="projectionNote">Registre pelo menos 3 dias para estimar o mês.</p>
+            <div class="field-action">
+              <button class="primary-btn" id="refuelSaveBtn" type="submit">Salvar abastecimento</button>
             </div>
-            <span class="projection-icon" aria-hidden="true">↗</span>
           </div>
-          <p class="projection-disclaimer">Estimativa baseada na média dos dias registrados, considerando 22 dias de trabalho. Não é uma garantia de faturamento.</p>
-        </section>
-      </div>
+          <p class="form-hint">Registre todos os abastecimentos com o tanque completo. Ao trocar de etanol para gasolina ou vice-versa, o sistema inicia uma nova referência para não misturar as médias.</p>
+          <button class="cancel-edit-btn" id="cancelRefuelEdit" type="button" hidden>Cancelar edição</button>
+        </form>
+
+        <div class="fuel-metrics-grid">
+          <article class="fuel-metric-card">
+            <span class="fuel-type-label"><i class="fuel-dot ethanol"></i> Etanol</span>
+            <strong id="ethanolEfficiency">— km/L</strong>
+            <div><span>Preço médio</span><b id="ethanolPrice">—</b></div>
+            <div><span>Custo por km</span><b id="ethanolCostKm">—</b></div>
+            <small id="ethanolCycles">Aguardando 2 abastecimentos</small>
+          </article>
+          <article class="fuel-metric-card">
+            <span class="fuel-type-label"><i class="fuel-dot gasoline"></i> Gasolina</span>
+            <strong id="gasolineEfficiency">— km/L</strong>
+            <div><span>Preço médio</span><b id="gasolinePrice">—</b></div>
+            <div><span>Custo por km</span><b id="gasolineCostKm">—</b></div>
+            <small id="gasolineCycles">Aguardando 2 abastecimentos</small>
+          </article>
+        </div>
+        <div class="fuel-history-heading">
+          <div><h3>Histórico de abastecimentos</h3><span id="refuelCount">0 abastecimentos</span></div>
+          <strong id="refuelMonthTotal">Pago no mês: R$ 0,00</strong>
+        </div>
+        <div id="refuelList" class="record-list">
+          <div class="empty-state"><span class="empty-symbol">＋</span><strong>Nenhum abastecimento registrado</strong><p>Seus abastecimentos aparecerão aqui.</p></div>
+        </div>
+      </section>
 
       <section class="panel history-panel" aria-labelledby="historyTitle">
-        <div class="panel-heading history-heading">
+        <div class="panel-heading">
           <div>
             <span class="section-kicker">SEU HISTÓRICO</span>
-            <h2 id="historyTitle">Dias registrados</h2>
+            <h2 id="historyTitle">Fechamentos diários</h2>
           </div>
-          <span class="record-count" id="recordCount">0 registros</span>
+          <span class="record-count" id="recordCount">0 dias</span>
         </div>
-        <div id="historyList" class="history-list">
-          <div class="empty-state">
-            <span class="empty-symbol">＋</span>
-            <strong>Nenhum dia registrado neste mês</strong>
-            <p>Quando você salvar seu primeiro dia, os resultados aparecerão aqui.</p>
-          </div>
+        <div id="historyList" class="record-list">
+          <div class="empty-state"><span class="empty-symbol">＋</span><strong>Nenhum dia fechado neste mês</strong><p>Quando você finalizar seu primeiro expediente, o resumo aparecerá aqui.</p></div>
         </div>
       </section>
 
       <section class="tools-row">
         <div>
           <span class="section-kicker">SEUS DADOS</span>
-          <p>Os registros ficam salvos neste navegador e neste aparelho.</p>
+          <p>Os registros ficam salvos neste navegador e neste aparelho. Exporte backups regularmente.</p>
         </div>
         <div class="tools-actions">
-          <button class="secondary-btn" id="exportBtn" type="button">Exportar backup</button>
           <button class="secondary-btn" id="importBtn" type="button">Importar backup</button>
           <button class="text-btn" id="clearBtn" type="button">Apagar dados</button>
           <input id="importFile" type="file" accept="application/json,.json" hidden>
@@ -172,6 +252,21 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm">
+      <div class="dialog-heading">
+        <div><span class="section-kicker">EDITAR REGISTRO</span><h2 id="editDialogTitle">Editar</h2></div>
+        <button class="dialog-close" id="editDialogClose" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div id="editFields"></div>
+      <div class="form-actions">
+        <button class="primary-btn" type="submit">Salvar alterações</button>
+        <button class="cancel-btn" id="editCancel" type="button">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="installDialog" class="install-dialog">
     <form method="dialog">
       <button class="dialog-close" aria-label="Fechar">×</button>

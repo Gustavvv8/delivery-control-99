@@ -215,3 +215,292 @@ footer span:first-child { color: #aab6c8; font-size: 8px; font-weight: 850; lett
   .daily-row { grid-template-columns: 1fr .55fr .8fr auto; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Delivery Control — visual refinement inspired by Impeccable (Operate / quieter + distill). */
+:root {
+  color-scheme: dark;
+  --ink: #e7ece9;
+  --muted: #a2ada8;
+  --muted-2: #87938d;
+  --line: #293630;
+  --paper: #0d1210;
+  --card: #131a16;
+  --card-2: #1a241e;
+  --green: #72b891;
+  --green-dark: #5c9f79;
+  --green-soft: #18271f;
+  --red: #d98585;
+  --shadow: none;
+}
+html, body { background: var(--paper); }
+body { color: var(--ink); }
+.app { max-width: 980px; padding: 0 28px 32px; }
+.topbar { min-height: 64px; border-color: var(--line); }
+.brand { gap: 9px; }
+.brand-mark {
+  width: 30px; height: 30px; border: 1px solid #3c5345; border-radius: 8px;
+  background: #1b2a21; color: #a1c8ae; font-size: 10px;
+}
+.brand-name { font-size: 14px; font-weight: 700; letter-spacing: -.25px; }
+.brand-name span { color: #a9b9ae; font-weight: 500; }
+.top-actions { gap: 7px; }
+.install-btn, .secondary-btn, .cancel-btn {
+  min-height: 36px; border-color: #344139; border-radius: 8px;
+  background: transparent; color: #c1cbc5; font-size: 11px; font-weight: 600;
+}
+.install-btn:hover, .secondary-btn:hover, .cancel-btn:hover {
+  border-color: #638a70; color: #b8d7c2;
+}
+.intro {
+  align-items: center; flex-direction: row; gap: 16px;
+  padding: 25px 0 20px;
+}
+.intro h1 {
+  margin: 0; color: var(--ink); font-size: clamp(23px, 3vw, 29px);
+  line-height: 1.15; font-weight: 650; letter-spacing: -.8px;
+}
+.vehicle-tag {
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--muted); font-size: 11px; font-weight: 550;
+}
+.status-dot { display: none; }
+.eyebrow, .section-kicker { display: none !important; }
+.panel {
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); box-shadow: none;
+}
+.session-panel { max-width: 100%; padding: 19px; margin-bottom: 25px; }
+.panel-heading { margin-bottom: 13px; }
+.panel-heading h2, h2 {
+  margin: 0; color: var(--ink); font-size: 17px;
+  line-height: 1.3; font-weight: 650; letter-spacing: -.25px;
+}
+.panel-icon { display: none; }
+.session-form { padding-top: 14px; border-top: 1px solid var(--line); }
+.form-intro { gap: 3px; margin-bottom: 13px; }
+.form-intro strong { color: #e2e9e4; font-size: 13px; font-weight: 650; }
+.form-intro span, .section-description {
+  color: var(--muted); font-size: 11px; line-height: 1.5;
+}
+.form-grid { gap: 13px; }
+.form-grid.two, .form-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field > span {
+  margin-bottom: 6px; color: #bdc8c1; font-size: 11px; font-weight: 600;
+}
+.field input, .field select, .month-picker input {
+  height: 44px; padding: 0 12px; border: 1px solid #35443b;
+  border-radius: 8px; background: #0f1511; color: var(--ink);
+  font-size: 12px; font-weight: 550;
+}
+.field input:focus, .field select:focus, .month-picker input:focus,
+.input-wrap:focus-within {
+  border-color: #6eaa83; box-shadow: 0 0 0 2px rgba(114,184,145,.12);
+}
+.field input::placeholder { color: #7d8982; }
+.input-wrap {
+  height: 44px; border: 1px solid #35443b; border-radius: 8px;
+  background: #0f1511;
+}
+.input-wrap > span { color: #96a49b; font-size: 11px; }
+.input-wrap input { height: 42px; }
+.primary-btn {
+  min-height: 44px; padding: 0 16px; border-radius: 8px;
+  background: var(--green); color: #0b1710;
+  font-size: 12px; font-weight: 700; transition: background .15s ease;
+}
+.primary-btn:hover { background: #86c6a0; transform: none; }
+.start-btn { margin-top: 13px; }
+.active-session {
+  padding: 14px; border: 1px solid #3b5946; border-radius: 9px;
+  background: #17231b; box-shadow: none;
+}
+.active-status { color: #a7d2b4; font-size: 10px; font-weight: 700; }
+.active-status i { box-shadow: none; }
+.active-values { gap: 8px 24px; }
+.active-values span { color: #a2b1a6; }
+.active-values strong { color: #e3eee6; font-size: 14px; font-weight: 650; }
+.live-result {
+  margin: 13px 0 7px; padding: 12px;
+  border: 1px solid #344c3c; border-radius: 8px; background: #17231b;
+}
+.live-result span { color: #a7b9ac; }
+.live-result strong { color: #a4d4b2; font-size: 15px; font-weight: 700; }
+.form-hint { color: #9ba79f; font-size: 10px; }
+.form-actions { gap: 9px; }
+.cancel-btn { background: #161e19; }
+.period-bar { margin: 26px 0 13px; }
+.month-picker input { width: 150px; height: 38px; }
+.summary-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 0; overflow: hidden; border: 1px solid var(--line);
+  border-radius: 11px; background: var(--card);
+}
+.summary-card {
+  min-height: 91px; padding: 15px 17px; border: 0;
+  border-right: 1px solid var(--line); border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.summary-card:last-child { border-right: 0; }
+.metric-label { color: #aab6ae; font-size: 10px; font-weight: 550; }
+.metric-value {
+  margin: 8px 0 0; color: #e5ece7;
+  font-size: clamp(18px, 2vw, 23px); font-weight: 700; letter-spacing: -.45px;
+}
+.metric-note { display: none; }
+.summary-main { border: 0; background: transparent; }
+.summary-main .metric-label { color: #aab6ae; }
+.summary-main .metric-value { color: #9bc9a9; }
+.summary-main .metric-note { display: none; }
+.metric-value.negative { color: var(--red) !important; }
+.quick-stats {
+  grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0;
+  margin: 0 0 8px; padding: 14px 0 18px;
+  border: 0; border-bottom: 1px solid var(--line);
+  border-radius: 0; background: transparent;
+}
+.quick-stats div {
+  gap: 5px; padding: 0 14px; border-left: 1px solid var(--line);
+}
+.quick-stats div:first-child { padding-left: 0; border-left: 0; }
+.quick-stats span { color: var(--muted); font-size: 10px; font-weight: 500; }
+.quick-stats strong { color: #dbe4dd; font-size: 15px; font-weight: 650; }
+.panel.chart-panel, .panel.fuel-panel, .panel.history-panel {
+  margin: 0; padding: 24px 0 20px; border: 0;
+  border-top: 1px solid var(--line); border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.chart-panel .panel-heading, .fuel-panel .panel-heading, .history-panel .panel-heading {
+  margin-bottom: 10px;
+}
+.chart-caption { color: var(--muted-2); font-size: 10px; }
+.chart {
+  min-height: 143px; gap: 8px; padding: 11px 2px 3px;
+  border-bottom: 1px solid var(--line);
+}
+.chart-col { height: 127px; gap: 6px; }
+.bar-wrap { height: 94px; }
+.bar { width: min(22px, 68%); border-radius: 4px 4px 1px 1px; background: #385846; }
+.bar.today { background: var(--green); }
+.chart-col small, .chart-col strong { font-size: 9px; }
+.empty-chart { color: var(--muted); }
+.projection-disclaimer { margin-top: 8px; color: var(--muted-2); font-size: 10px; }
+.section-description { max-width: 650px; margin: 0 0 14px; }
+.refuel-form {
+  padding: 14px 0 0; border: 0; border-top: 1px solid var(--line);
+  border-radius: 0; background: transparent;
+}
+.refuel-form .form-grid.three { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.unit-price-preview {
+  height: auto; min-height: 44px; padding: 0 2px;
+  border: 0; border-radius: 0; background: transparent;
+}
+.unit-price-preview span { color: var(--muted); font-size: 10px; }
+.unit-price-preview strong { color: #a8d2b4; font-size: 13px; font-weight: 650; }
+.field-action .primary-btn { width: 100%; }
+.fuel-metrics-grid { gap: 18px; margin-top: 15px; }
+.fuel-metric-card {
+  padding: 13px 0 12px; border: 0; border-top: 1px solid var(--line);
+  border-radius: 0; background: transparent;
+}
+.fuel-metric-card:first-child { padding-right: 18px; border-right: 1px solid var(--line); }
+.fuel-type-label { color: #c3cec7; font-size: 11px; font-weight: 650; }
+.fuel-dot.ethanol { background: #72b891; }
+.fuel-dot.gasoline { background: #8aa6c4; }
+.fuel-metric-card > strong {
+  margin: 8px 0 10px; color: #e4ece6; font-size: 22px; font-weight: 650;
+}
+.fuel-metric-card > div { border-top: 1px solid #293630; }
+.fuel-metric-card > div span { color: #9eaaa2; font-size: 10px; }
+.fuel-metric-card > div b { color: #d8e2da; font-size: 10px; font-weight: 600; }
+.fuel-metric-card small { color: var(--muted-2); font-size: 9px; }
+.fuel-history-heading {
+  margin: 18px 0 8px; padding-top: 13px; border-top: 1px solid var(--line);
+}
+.fuel-history-heading h3 { color: var(--ink); font-size: 13px; font-weight: 650; }
+.fuel-history-heading span, .fuel-history-heading > strong { color: var(--muted); font-size: 10px; }
+.fuel-history-heading > strong { color: #a8cbb2; font-weight: 600; }
+.record-list { border-top: 1px solid var(--line); }
+.record-row, .daily-row { border-top: 0; border-bottom: 1px solid var(--line); }
+.record-primary strong, .record-value strong {
+  color: #dce5de; font-size: 11px; font-weight: 650;
+}
+.record-primary small, .record-value small { color: var(--muted); font-size: 9px; }
+.record-actions { gap: 5px; }
+.record-actions button {
+  border: 1px solid #35443b; border-radius: 7px;
+  background: #161e19; color: #b6c2b9;
+}
+.record-actions button:hover { border-color: #6c9c7a; color: #c0dfc8; }
+.history-panel .panel-heading { margin-bottom: 8px; }
+.record-count {
+  padding: 0; border-radius: 0; background: transparent;
+  color: var(--muted); font-size: 10px; font-weight: 550;
+}
+.empty-state { padding: 23px 10px 26px; }
+.empty-symbol { display: none; }
+.empty-state strong { color: #cbd5ce; font-size: 11px; font-weight: 600; }
+.empty-state p { color: var(--muted); font-size: 10px; }
+.tools-row {
+  margin: 20px 0 16px; padding: 16px 0;
+  border-top: 1px solid var(--line); border-bottom: 0;
+}
+.tools-row p { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.secondary-btn { font-size: 10px; }
+.text-btn { color: #d98b8b; font-weight: 600; }
+footer { padding: 10px 0 14px; color: #87948c; font-size: 9px; }
+footer span:first-child { color: #aebbb2; font-weight: 650; }
+.toast {
+  border-color: #46564b; border-radius: 9px;
+  background: #1a241e; color: #e4ece6; box-shadow: 0 8px 24px rgba(0,0,0,.28);
+}
+.install-dialog, .edit-dialog {
+  border-color: #35443b; border-radius: 12px; background: #131a16;
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+}
+.install-dialog::backdrop, .edit-dialog::backdrop { background: rgba(4,8,5,.72); backdrop-filter: none; }
+.install-steps p { color: #b8c4bb; }
+.dialog-close { color: #aebbb2; }
+:focus-visible { outline: 2px solid #8bc7a0; outline-offset: 2px; }
+::selection { background: #365d43; color: #f2f7f3; }
+input, select, button { -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 760px) {
+  .app { padding: 0 16px 24px; }
+  .topbar { min-height: 60px; }
+  .intro { padding: 21px 0 17px; gap: 10px; }
+  .intro h1 { font-size: 24px; }
+  .vehicle-tag { font-size: 10px; }
+  .session-panel { padding: 16px; margin-bottom: 21px; }
+  .summary-card { min-height: 82px; padding: 13px 9px; }
+  .metric-label { font-size: 9px; line-height: 1.25; }
+  .metric-value { margin-top: 8px; font-size: clamp(15px, 3.6vw, 19px); }
+  .quick-stats { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 15px; }
+  .quick-stats div { padding: 0 10px; }
+  .quick-stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .form-grid.two, .form-grid.three, .refuel-form .form-grid.three {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  .field-action { grid-column: 1 / -1; }
+  .unit-price-preview { grid-column: auto; }
+  .fuel-metrics-grid { gap: 12px; }
+  .fuel-metric-card:first-child { padding-right: 12px; }
+  .panel.chart-panel, .panel.fuel-panel, .panel.history-panel { padding-top: 21px; }
+  .daily-row { grid-template-columns: 1fr .65fr .85fr auto; gap: 6px; padding: 7px 0; }
+  .daily-row .km-column, .daily-row .fuel-column { display: none; }
+  .record-row { grid-template-columns: 1fr .8fr .8fr auto; gap: 6px; padding: 7px 0; }
+  .record-row .liters-column { display: none; }
+  .tools-row { flex-direction: column; gap: 11px; }
+  .tools-actions { width: 100%; }
+}
+@media (max-width: 390px) {
+  .app { padding-right: 12px; padding-left: 12px; }
+  .intro { align-items: flex-start; flex-direction: column; }
+  .summary-card { padding: 11px 7px; }
+  .metric-value { font-size: 15px; }
+  .month-picker input { width: 134px; }
+  .fuel-metrics-grid { grid-template-columns: 1fr; gap: 0; }
+  .fuel-metric-card:first-child { padding-right: 0; border-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

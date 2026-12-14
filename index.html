@@ -20,7 +20,7 @@
     <header class="topbar">
       <a class="brand" href="./" aria-label="Delivery Control início">
         <span class="brand-mark">DC</span>
-        <span class="brand-name">delivery<span>control</span></span>
+        <span class="brand-name">Delivery Control</span>
       </a>
       <div class="top-actions">
         <button class="secondary-btn" id="exportBtn" type="button">Exportar backup</button>
@@ -29,30 +29,22 @@
     </header>
 
     <main>
-      <section class="intro">
-        <div>
-          <p class="eyebrow">CONTROLE DE GANHOS · 99FOOD</p>
-          <h1>Seu corre.<br><span>Seus números no controle.</span></h1>
-          <p class="intro-copy">Abra seu expediente, registre o fechamento e acompanhe quanto sua moto custa para rodar.</p>
-        </div>
-        <div class="vehicle-tag"><span class="status-dot"></span> Honda Bros 160</div>
+      <section class="intro" aria-label="Controle diário">
+        <h1>Controle de entregas</h1>
+        <span class="vehicle-tag">Honda Bros 160</span>
       </section>
 
       <section class="panel session-panel" aria-labelledby="sessionTitle">
         <div class="panel-heading">
-          <div>
-            <span class="section-kicker">EXPEDIENTE</span>
-            <h2 id="sessionTitle">Controle de corridas</h2>
-          </div>
-          <span class="panel-icon" aria-hidden="true">◷</span>
+          <h2 id="sessionTitle">Expediente</h2>
         </div>
 
         <div id="sessionState" class="session-state"></div>
 
         <form id="startForm" class="session-form">
           <div class="form-intro">
-            <strong>Vamos começar?</strong>
-            <span>Informe o KM que aparece no painel da moto e o combustível que está usando.</span>
+            <strong>Iniciar expediente</strong>
+            <span>Informe a quilometragem atual e o combustível utilizado.</span>
           </div>
           <div class="form-grid two">
             <label class="field">
@@ -72,8 +64,8 @@
 
         <form id="closeForm" class="session-form close-form" hidden>
           <div class="form-intro">
-            <strong>Fechar expediente</strong>
-            <span>Informe os dados finais do seu dia. A distância será calculada automaticamente.</span>
+            <strong>Finalizar expediente</strong>
+            <span>Informe o KM final, a quantidade de corridas e o faturamento.</span>
           </div>
           <div class="form-grid two">
             <label class="field">
@@ -103,8 +95,7 @@
 
       <section class="period-bar" aria-label="Período dos resultados">
         <div>
-          <span class="section-kicker">VISÃO DO MÊS</span>
-          <h2>Seu desempenho</h2>
+          <h2>Resumo do mês</h2>
         </div>
         <label class="month-picker">
           <span class="sr-only">Selecionar mês</span>
@@ -140,8 +131,7 @@
       <section class="panel chart-panel" aria-labelledby="chartTitle">
         <div class="panel-heading">
           <div>
-            <span class="section-kicker">ACOMPANHAMENTO</span>
-            <h2 id="chartTitle">Resultado por dia</h2>
+            <h2 id="chartTitle">Resultado diário</h2>
           </div>
           <span class="chart-caption">Últimos 7 dias do período</span>
         </div>
@@ -154,12 +144,10 @@
       <section class="panel fuel-panel" id="abastecimentos" aria-labelledby="fuelTitle">
         <div class="panel-heading">
           <div>
-            <span class="section-kicker">TANQUE CHEIO</span>
-            <h2 id="fuelTitle">Registrar abastecimento</h2>
+            <h2 id="fuelTitle">Abastecimentos</h2>
           </div>
-          <span class="panel-icon" aria-hidden="true">⛽</span>
-        </div>
-        <p class="section-description">Abasteça até completar o tanque e registre a quilometragem, os litros e o valor pago. O primeiro abastecimento inicia a medição; a partir do segundo abastecimento consecutivo com o mesmo combustível, calculamos o consumo.</p>
+</div>
+        <p class="section-description">Registre cada abastecimento com o tanque cheio para calcular o consumo médio.</p>
 
         <form id="refuelForm" class="refuel-form">
           <div class="form-grid three">
@@ -222,7 +210,6 @@
       <section class="panel history-panel" aria-labelledby="historyTitle">
         <div class="panel-heading">
           <div>
-            <span class="section-kicker">SEU HISTÓRICO</span>
             <h2 id="historyTitle">Fechamentos diários</h2>
           </div>
           <span class="record-count" id="recordCount">0 dias</span>
@@ -234,7 +221,6 @@
 
       <section class="tools-row">
         <div>
-          <span class="section-kicker">SEUS DADOS</span>
           <p>Os registros ficam salvos neste navegador e neste aparelho. Exporte backups regularmente.</p>
         </div>
         <div class="tools-actions">

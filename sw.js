@@ -1,5 +1,5 @@
 /* Delivery Control — PWA offline cache. Bump VERSION whenever the app shell changes. */
-const VERSION = 'delivery-control-v2.0.0';
+const VERSION = 'delivery-control-v2.1.0';
 const FILES = [
   './',
   './index.html',

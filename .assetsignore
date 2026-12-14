@@ -1,0 +1,14 @@
+worker.js
+wrangler.jsonc
+.assetsignore
+.gitignore
+README.md
+LICENSE
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+GUIA_PUBLICACION.md
+iniciar.bat
+iniciar.sh
+.github/
+movil/
+pruebas/

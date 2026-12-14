@@ -156,3 +156,84 @@ footer span:first-child { color: #6b7788; font-size: 8px; font-weight: 850; lett
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 .metric-value.negative { color: var(--red); }
+
+
+/* Tema escuro */
+:root {
+  color-scheme: dark;
+  --ink: #e8edf5;
+  --muted: #929db0;
+  --line: #273247;
+  --paper: #0b1020;
+  --white: #131c2e;
+  --navy: #080d19;
+  --green: #27b879;
+  --green-dark: #20a66c;
+  --green-soft: #142f29;
+  --red: #f07878;
+  --shadow: 0 14px 38px rgba(0, 0, 0, .20);
+}
+html, body { background: var(--paper); color: var(--ink); }
+.topbar { border-color: var(--line); }
+.brand { color: var(--ink); }
+.brand-mark { background: #20a66c; color: #07130e; }
+.install-btn, .secondary-btn, .cancel-btn {
+  border-color: #344158; background: #172237; color: #d5deeb;
+}
+.install-btn:hover, .secondary-btn:hover, .row-actions button:hover {
+  border-color: #278b64; color: #63d6a0;
+}
+h1 span { color: #8996ab; }
+.vehicle-tag { border-color: #2b3b50; color: #b0bdd0; background: #141f32; }
+.status-dot { box-shadow: 0 0 0 3px #173b30; }
+.month-picker input, .field input, .input-wrap {
+  border-color: #344158; background: #101a2c; color: #e8edf5;
+  color-scheme: dark;
+}
+.month-picker input:focus, .field input:focus, .input-wrap:focus-within {
+  border-color: #27b879; box-shadow: 0 0 0 3px rgba(39,184,121,.13);
+}
+.field > span { color: #c0cad9; }
+.field small, .input-wrap > span { color: #8290a5; }
+.field input::placeholder { color: #65738a; }
+.summary-card, .quick-stats, .panel {
+  border-color: var(--line); background: #111a2b; box-shadow: var(--shadow);
+}
+.summary-main {
+  border-color: #245440;
+  background: linear-gradient(135deg, #142d28, #14263a);
+}
+.summary-main .metric-label { color: #8bd8ae; }
+.summary-main .metric-value { color: #59d69a; }
+.summary-main .metric-note { color: #8eae9c; }
+.quick-stats strong { color: #e0e7f1; }
+.quick-stats div { border-color: var(--line); }
+.panel-icon, .empty-symbol { background: #17372e; color: #65d7a1; }
+.live-result { background: #142d28; }
+.live-result span { color: #9ab9a8; }
+.live-result strong, .history-number.net strong { color: #5bd69b; }
+.chart { border-color: var(--line); }
+.bar { background: #286c51; }
+.bar.today { background: #27b879; }
+.bar.negative { background: #a9545b; }
+.chart-col strong { color: #b5c0d0; }
+.projection { background: #172237; }
+.projection h3 { color: #e8edf5; }
+.projection-icon { background: #17372e; color: #65d7a1; }
+.history-row { border-color: #273247; }
+.history-date strong, .history-number strong { color: #d5deeb; }
+.record-count { background: #202c40; color: #aab6c8; }
+.row-actions button { border-color: #344158; background: #172237; color: #aab6c8; }
+.empty-state strong { color: #d5deeb; }
+.tools-row { border-color: var(--line); }
+.text-btn { color: #f08b8b; }
+footer { color: #78869b; }
+footer span:first-child { color: #aab6c8; }
+.toast { background: #e8edf5; color: #101827; }
+.install-dialog { border-color: #344158; background: #111a2b; color: var(--ink); }
+.install-dialog::backdrop { background: rgba(2, 6, 15, .72); }
+.dialog-close { color: #aab6c8; }
+.install-steps p { color: #b0bdd0; }
+@media (max-width: 760px) {
+  .quick-stats div:nth-child(3) { border-left: 0; }
+}

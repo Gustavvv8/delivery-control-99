@@ -42,3 +42,13 @@ O projeto é uma aplicação web estática (HTML, CSS e JavaScript), preparada c
 Este projeto foi adaptado a partir do [Ruta Neta](https://github.com/Dio77799/ruta-neta), de James V, distribuído sob a licença MIT. O aviso de copyright e os termos da licença original permanecem no arquivo [LICENSE](LICENSE).
 
 Delivery Control é um projeto independente e não possui vínculo com a 99Food.
+
+## Hospedagem no Cloudflare
+
+O site foi publicado no Cloudflare Workers com Static Assets:
+
+- Endereço: https://delivery-control-99.gustavvv8.workers.dev/
+- Worker: `delivery-control-99`
+- Conta: conta pessoal do Cloudflare.
+
+A publicação atual foi feita por upload direto a partir dos arquivos da branch `main`. O GitHub continua sendo o repositório principal do código, mas a integração automática de Builds com o GitHub ainda depende de autorizar a conexão do GitHub no painel do Cloudflare. Até essa autorização, alterações no GitHub não são publicadas automaticamente.
